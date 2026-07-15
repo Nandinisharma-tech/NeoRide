@@ -9,6 +9,8 @@ const UserSchema = new Schema(
     password: { type: String, required: true, select: false }, // select:false = never leaks in queries by default
     role: { type: String, enum: ["rider", "driver", "admin"], default: "rider" },
     isEmailVerified: { type: Boolean, default: false },
+    otp: { type: String, select: false },
+    otpExpires: { type: Date, select: false },
     isOnline: { type: Boolean, default: false },
 
     // GeoJSON Point — required format for geospatial queries later
