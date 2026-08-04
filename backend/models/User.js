@@ -18,6 +18,16 @@ const UserSchema = new Schema(
       type: { type: String, enum: ["Point"], default: "Point" },
       coordinates: { type: [Number], default: [0, 0] }, // [longitude, latitude] — note the order!
     },
+
+    // Driver onboarding fields (Phase 5)
+    vehicleType: { type: String, default: null }, // e.g. "sedan", "bike", "auto"
+    licenseNumber: { type: String, default: null },
+    licenseImageUrl: { type: String, default: null },
+    vehicleRegistrationUrl: { type: String, default: null },
+    bankAccountNumber: { type: String, default: null },
+    bankIFSC: { type: String, default: null },
+    onboardingStep: { type: Number, default: 0 }, // 0 = not started, 1 = profile done, 2 = docs done, 3 = bank done
+    isApproved: { type: Boolean, default: false }, // admin approves after Phase 7's Video KYC
   },
   { timestamps: true } // auto-adds createdAt / updatedAt
 );

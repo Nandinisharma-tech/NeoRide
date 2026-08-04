@@ -3,7 +3,7 @@ import express from "express";
 import cors from "cors";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/auth.routes.js";
-
+import partnerRoutes from "./routes/partner.routes.js";
 
 const app = express();
 
@@ -15,6 +15,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/partner", partnerRoutes);
 
 const PORT = process.env.PORT || 5000;
 
